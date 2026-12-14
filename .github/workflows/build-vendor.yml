@@ -1,0 +1,36 @@
+name: Build mPDF vendor bundle
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'composer.json'
+      - '.github/workflows/build-vendor.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out build files
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, mbstring, xml, zlib
+          tools: composer:v2
+
+      - name: Install production dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Package vendor directory
+        run: zip -qr mpdf-vendor-php84.zip vendor composer.lock
+
+      - name: Upload vendor bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: mpdf-vendor-php84
+          path: mpdf-vendor-php84.zip
+          if-no-files-found: error
+          retention-days: 14
