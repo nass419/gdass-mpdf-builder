@@ -1,0 +1,17 @@
+{
+  "name": "gdass-sara/mpdf-runtime",
+  "description": "Build-only dependency bundle for GDASS Sara PDF generation",
+  "type": "project",
+  "require": {
+    "mpdf/mpdf": "^8.3.2"
+  },
+  "config": {
+    "platform": {
+      "php": "8.4.0"
+    },
+    "sort-packages": true,
+    "optimize-autoloader": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
